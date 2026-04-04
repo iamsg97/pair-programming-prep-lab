@@ -1,13 +1,19 @@
 {
-  "name": "practice",
+  "name": "pair-programming-prep-lab",
+  "private": true,
   "version": "1.0.0",
-  "description": "Interactive JS and TS interview prep app for pair-programming practice",
-  "main": "index.js",
+  "packageManager": "npm@9.2.0",
+  "workspaces": [
+    "apps/*"
+  ],
   "scripts": {
-    "start": "node index.js",
-    "serve": "node index.js"
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "test": "turbo test",
+    "typecheck": "turbo typecheck"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC"
+  "devDependencies": {
+    "turbo": "^2.0.14"
+  }
 }
