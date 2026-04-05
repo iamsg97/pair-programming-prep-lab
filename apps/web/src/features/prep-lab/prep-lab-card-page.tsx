@@ -84,7 +84,7 @@ export function PrepLabCardPage({ cardId }: { cardId: string }) {
               </Stack>
               <Button
                 component={Link}
-                href="/"
+                href="/en/home"
                 startIcon={<ArrowBackRoundedIcon />}
                 variant="outlined"
                 color="primary"

@@ -1,5 +1,5 @@
-import { PrepLabPage } from "@/features/prep-lab/prep-lab-page";
+import { redirect } from "next/navigation";
 
 export default function HomePage() {
-  return <PrepLabPage />;
+  redirect("/en/home");
 }
