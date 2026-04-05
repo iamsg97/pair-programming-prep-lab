@@ -6,6 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import ArrowOutwardRoundedIcon from "@mui/icons-material/ArrowOutwardRounded";
 import { Alert, Box, Chip, IconButton, Paper, Skeleton, Stack, Tooltip, Typography } from "@mui/material";
 import { fetchPrepContent } from "@/features/prep-lab/prep-lab.api";
+import { InlineRichText } from "@/features/prep-lab/prep-lab-rich-text";
 import { PrepLabShell, PrepPanel, eyebrowSx } from "@/features/prep-lab/prep-lab-shell";
 import { getNextVisibleCount, matchesStudyCard } from "@/features/prep-lab/prep-lab.utils";
 import type { StudyCard, StudyMode } from "@/types/prep";
@@ -230,10 +231,10 @@ function StudyCardPreview({ card, index }: { card: StudyCard; index: number }) {
 
       <Box sx={{ pr: 6 }}>
         <Typography variant="h6" sx={{ mb: 1 }}>
-          {card.title}
+          <InlineRichText text={card.title} />
         </Typography>
         <Typography color="text.secondary" lineHeight={1.8}>
-          {card.summary}
+          <InlineRichText text={card.summary} />
         </Typography>
       </Box>
 
@@ -261,7 +262,7 @@ function StudyCardPreview({ card, index }: { card: StudyCard; index: number }) {
               overflow: "hidden",
             }}
           >
-            {card.whyItMatters}
+            <InlineRichText text={card.whyItMatters} />
           </Typography>
         </Box>
         <Typography
