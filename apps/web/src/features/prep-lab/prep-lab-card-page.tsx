@@ -7,6 +7,7 @@ import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
 import MenuBookRoundedIcon from "@mui/icons-material/MenuBookRounded";
 import { Alert, Box, Button, Chip, Divider, Paper, Skeleton, Stack, Typography } from "@mui/material";
 import { fetchPrepCard, fetchPrepContent } from "@/features/prep-lab/prep-lab.api";
+import { InlineRichText } from "@/features/prep-lab/prep-lab-rich-text";
 import { PrepLabShell, PrepPanel, eyebrowSx } from "@/features/prep-lab/prep-lab-shell";
 
 export function PrepLabCardPage({ cardId }: { cardId: string }) {
@@ -95,10 +96,10 @@ export function PrepLabCardPage({ cardId }: { cardId: string }) {
             <Box>
               <Typography sx={eyebrowSx}>Study card</Typography>
               <Typography variant="h4" sx={{ mb: 1 }}>
-                {cardQuery.data.title}
+                <InlineRichText text={cardQuery.data.title} />
               </Typography>
               <Typography color="text.secondary" lineHeight={1.85}>
-                {cardQuery.data.summary}
+                <InlineRichText text={cardQuery.data.summary} />
               </Typography>
             </Box>
 
@@ -106,7 +107,7 @@ export function PrepLabCardPage({ cardId }: { cardId: string }) {
 
             <SectionBlock title="Why it matters">
               <Typography color="text.secondary" lineHeight={1.85}>
-                {cardQuery.data.whyItMatters}
+                <InlineRichText text={cardQuery.data.whyItMatters} />
               </Typography>
             </SectionBlock>
 
@@ -127,7 +128,7 @@ export function PrepLabCardPage({ cardId }: { cardId: string }) {
                 <Stack direction="row" spacing={1.25} alignItems="flex-start">
                   <MenuBookRoundedIcon color="primary" sx={{ mt: 0.2 }} />
                   <Typography color="text.secondary" lineHeight={1.8}>
-                    {cardQuery.data.interviewQuestion}
+                    <InlineRichText text={cardQuery.data.interviewQuestion} />
                   </Typography>
                 </Stack>
               </Paper>
@@ -169,7 +170,7 @@ function BulletList({ items }: { items: string[] }) {
     <Stack component="ul" spacing={1.1} sx={{ my: 0, pl: 2.5, color: "text.secondary" }}>
       {items.map((item) => (
         <Typography component="li" key={item} lineHeight={1.85}>
-          {item}
+          <InlineRichText text={item} />
         </Typography>
       ))}
     </Stack>
