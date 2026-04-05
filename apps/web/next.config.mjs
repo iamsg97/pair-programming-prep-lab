@@ -7,6 +7,11 @@ const nextConfig = {
         destination: "/en/home",
         permanent: false,
       },
+      {
+        source: "/cards/:id",
+        destination: "/en/cards/:id",
+        permanent: false,
+      },
     ];
   },
 };
