@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import KeyboardDoubleArrowDownRoundedIcon from "@mui/icons-material/KeyboardDoubleArrowDownRounded";
 import KeyboardDoubleArrowUpRoundedIcon from "@mui/icons-material/KeyboardDoubleArrowUpRounded";
 import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
@@ -7,8 +8,11 @@ import {
   Box,
   Chip,
   Fab,
+  FormControl,
   InputAdornment,
+  MenuItem,
   Paper,
+  Select,
   Stack,
   TextField,
   Typography,
@@ -41,6 +45,10 @@ export function PrepLabShell({
   sidebar,
   children,
 }: PrepLabShellProps) {
+  const footerRef = useRef<HTMLElement | null>(null);
+  const [scrollButtonBottom, setScrollButtonBottom] = useState(24);
+  const [footerVisible, setFooterVisible] = useState(false);
+
   const conceptCount = cards.filter((card) => card.mode === "Concept").length;
   const questionCount = cards.filter((card) => card.mode === "Question").length;
   const practiceCount = cards.filter((card) => card.mode === "Practice").length;
@@ -55,8 +63,53 @@ export function PrepLabShell({
     ...new Set(cards.map((card) => card.difficulty)),
   ] as DifficultyFilter[];
 
+  useEffect(() => {
+    const updateScrollButtonPosition = () => {
+      const footerElement = footerRef.current;
+      const defaultBottom = window.innerWidth < 900 ? 16 : 24;
+      const buttonSize = window.innerWidth < 900 ? 56 : 56;
+
+      if (!footerElement) {
+        setScrollButtonBottom(defaultBottom);
+        setFooterVisible(false);
+        return;
+      }
+
+      const footerRect = footerElement.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+      const footerVisible = footerRect.top < viewportHeight && footerRect.bottom > 0;
+      setFooterVisible(footerVisible);
+
+      if (!footerVisible) {
+        setScrollButtonBottom(defaultBottom);
+        return;
+      }
+
+      const centeredOnFooter =
+        viewportHeight - footerRect.bottom + (footerRect.height - buttonSize) / 2;
+      setScrollButtonBottom(Math.max(defaultBottom, centeredOnFooter));
+    };
+
+    updateScrollButtonPosition();
+    window.addEventListener("scroll", updateScrollButtonPosition, { passive: true });
+    window.addEventListener("resize", updateScrollButtonPosition);
+
+    return () => {
+      window.removeEventListener("scroll", updateScrollButtonPosition);
+      window.removeEventListener("resize", updateScrollButtonPosition);
+    };
+  }, []);
+
   return (
-    <Box sx={{ px: { xs: 2, md: 3 }, py: { xs: 2, md: 3 }, maxWidth: 1800, mx: "auto" }}>
+    <Box
+      sx={{
+        px: { xs: 2, md: 3 },
+        pt: { xs: 2, md: 3 },
+        pb: { xs: 3, md: 4 },
+        maxWidth: 1800,
+        mx: "auto",
+      }}
+    >
       <Box
         sx={{
           display: "grid",
@@ -211,9 +264,10 @@ export function PrepLabShell({
         onClick={onScrollToggle}
         sx={{
           position: "fixed",
-          right: { xs: 16, md: 24 },
-          bottom: { xs: 16, md: 24 },
+          right: { xs: 18, md: 30 },
+          bottom: `${scrollButtonBottom}px`,
           boxShadow: "0 20px 38px rgba(72, 31, 18, 0.22)",
+          transition: "bottom 180ms ease, right 180ms ease",
         }}
       >
         {isNearBottom ? (
@@ -222,6 +276,59 @@ export function PrepLabShell({
           <KeyboardDoubleArrowDownRoundedIcon />
         )}
       </Fab>
+
+      <Paper
+        component="footer"
+        ref={footerRef}
+        sx={{
+          mt: 3,
+          px: { xs: 1.5, md: 2 },
+          py: 1.2,
+          borderRadius: "20px",
+          display: "flex",
+          flexDirection: { xs: "column", sm: "row" },
+          justifyContent: "space-between",
+          alignItems: { xs: "stretch", sm: "center" },
+          gap: 1.2,
+          backgroundColor: "rgba(255, 250, 243, 0.96)",
+          boxShadow: "0 14px 28px rgba(58, 36, 20, 0.14)",
+        }}
+      >
+        <Typography
+          color="text.secondary"
+          sx={{
+            fontSize: 14,
+            textAlign: { xs: "center", sm: "left" },
+          }}
+        >
+          {"\u00A9"} 2026 Suvadeep Ghoshal
+        </Typography>
+
+        <Stack
+          direction="row"
+          spacing={1}
+          alignItems="center"
+          justifyContent={{ xs: "center", sm: "flex-end" }}
+          sx={{ pr: footerVisible ? { xs: 8.5, md: 9 } : 0 }}
+        >
+          <Typography
+            sx={{
+              fontFamily: "var(--font-ibm-plex-mono), monospace",
+              fontSize: 12,
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+              color: "primary.dark",
+            }}
+          >
+            Language
+          </Typography>
+          <FormControl size="small" sx={{ minWidth: 132 }}>
+            <Select value="en" displayEmpty>
+              <MenuItem value="en">English</MenuItem>
+            </Select>
+          </FormControl>
+        </Stack>
+      </Paper>
     </Box>
   );
 }

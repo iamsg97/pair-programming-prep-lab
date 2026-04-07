@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
 import MenuBookRoundedIcon from "@mui/icons-material/MenuBookRounded";
@@ -12,6 +12,7 @@ import { PrepLabShell, PrepPanel, eyebrowSx } from "@/features/prep-lab/prep-lab
 
 export function PrepLabCardPage({ cardId }: { cardId: string }) {
   const [isNearBottom, setIsNearBottom] = useState(false);
+  const contentRef = useRef<HTMLDivElement | null>(null);
 
   const cardsQuery = useQuery({
     queryKey: ["prep-content"],
@@ -43,6 +44,21 @@ export function PrepLabCardPage({ cardId }: { cardId: string }) {
     };
   }, []);
 
+  useEffect(() => {
+    if (!cardQuery.data || !contentRef.current) {
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      contentRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }, 120);
+
+    return () => window.clearTimeout(timer);
+  }, [cardQuery.data]);
+
   const handleScrollToggle = () => {
     window.scrollTo({
       top: isNearBottom ? 0 : document.documentElement.scrollHeight,
@@ -69,7 +85,14 @@ export function PrepLabCardPage({ cardId }: { cardId: string }) {
       {cardQuery.isPending ? <CardDetailSkeleton /> : null}
 
       {cardQuery.data ? (
-        <Paper sx={{ p: { xs: 2.5, md: 3 }, borderRadius: "32px" }}>
+        <Paper
+          ref={contentRef}
+          sx={{
+            p: { xs: 2.5, md: 3 },
+            borderRadius: "32px",
+            scrollMarginTop: { xs: "16px", md: "24px" },
+          }}
+        >
           <Stack spacing={2.5}>
             <Stack
               direction={{ xs: "column", md: "row" }}
@@ -84,7 +107,7 @@ export function PrepLabCardPage({ cardId }: { cardId: string }) {
               </Stack>
               <Button
                 component={Link}
-                href="/"
+                href="/en/home"
                 startIcon={<ArrowBackRoundedIcon />}
                 variant="outlined"
                 color="primary"

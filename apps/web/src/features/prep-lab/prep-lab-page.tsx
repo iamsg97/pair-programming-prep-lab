@@ -211,7 +211,7 @@ function StudyCardPreview({ card, index }: { card: StudyCard; index: number }) {
         <Tooltip title="Read more">
           <IconButton
             component={Link}
-            href={`/cards/${card.id}`}
+            href={`/en/cards/${card.id}`}
             color="primary"
             sx={{
               bgcolor: "rgba(223, 91, 53, 0.12)",
@@ -267,7 +267,7 @@ function StudyCardPreview({ card, index }: { card: StudyCard; index: number }) {
         </Box>
         <Typography
           component={Link}
-          href={`/cards/${card.id}`}
+          href={`/en/cards/${card.id}`}
           color="primary.main"
           sx={{ fontWeight: 700, textDecoration: "none", whiteSpace: "nowrap" }}
         >
