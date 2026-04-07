@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import ArrowOutwardRoundedIcon from "@mui/icons-material/ArrowOutwardRounded";
-import { Alert, Box, Chip, IconButton, Paper, Skeleton, Stack, Tooltip, Typography } from "@mui/material";
+import { Alert, Box, Button, Chip, IconButton, Paper, Skeleton, Stack, Tooltip, Typography } from "@mui/material";
 import { fetchPrepContent } from "@/features/prep-lab/prep-lab.api";
 import { InlineRichText } from "@/features/prep-lab/prep-lab-rich-text";
 import { PrepLabShell, PrepPanel, eyebrowSx } from "@/features/prep-lab/prep-lab-shell";
@@ -146,9 +146,14 @@ export function PrepLabPage() {
             {mode === "All" ? "All learning cards" : `${mode} cards`}
           </Typography>
         </Box>
-        <Typography color="text.secondary">
-          {filteredCards.length} result{filteredCards.length === 1 ? "" : "s"}
-        </Typography>
+        <Stack direction={{ xs: "column", sm: "row" }} spacing={1.25} alignItems={{ xs: "flex-start", sm: "center" }}>
+          <Typography color="text.secondary">
+            {filteredCards.length} result{filteredCards.length === 1 ? "" : "s"}
+          </Typography>
+          <Button component={Link} href="/en/write" variant="outlined" color="primary">
+            Open code workspace
+          </Button>
+        </Stack>
       </Box>
 
       {contentQuery.isError ? (

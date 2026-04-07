@@ -8,6 +8,11 @@ const nextConfig = {
         permanent: false,
       },
       {
+        source: "/write",
+        destination: "/en/write",
+        permanent: false,
+      },
+      {
         source: "/cards/:id",
         destination: "/en/cards/:id",
         permanent: false,

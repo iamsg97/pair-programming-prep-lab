@@ -35,6 +35,7 @@ interface PrepLabShellProps {
     difficulty: DifficultyFilter;
     setDifficulty: (value: DifficultyFilter) => void;
   };
+  sidebarContent?: React.ReactNode;
   children: React.ReactNode;
 }
 
@@ -43,6 +44,7 @@ export function PrepLabShell({
   isNearBottom,
   onScrollToggle,
   sidebar,
+  sidebarContent,
   children,
 }: PrepLabShellProps) {
   const footerRef = useRef<HTMLElement | null>(null);
@@ -119,70 +121,74 @@ export function PrepLabShell({
         }}
       >
         <Stack spacing={2.25}>
-          <PrepPanel>
-            <Typography sx={eyebrowSx}>Prep App</Typography>
-            <Typography variant="h4" sx={{ mb: 1.25 }}>
-              Pair Programming Prep Lab
-            </Typography>
-            <Typography color="text.secondary" lineHeight={1.7}>
-              Practice JavaScript and TypeScript concepts the way product companies
-              probe them in collaborative interviews.
-            </Typography>
-          </PrepPanel>
+          {sidebarContent ?? (
+            <>
+              <PrepPanel>
+                <Typography sx={eyebrowSx}>Prep App</Typography>
+                <Typography variant="h4" sx={{ mb: 1.25 }}>
+                  Pair Programming Prep Lab
+                </Typography>
+                <Typography color="text.secondary" lineHeight={1.7}>
+                  Practice JavaScript and TypeScript concepts the way product companies
+                  probe them in collaborative interviews.
+                </Typography>
+              </PrepPanel>
 
-          <PrepPanel>
-            <Typography variant="subtitle2" sx={{ mb: 1 }}>
-              Search
-            </Typography>
-            <TextField
-              fullWidth
-              disabled={!sidebar}
-              placeholder="Closures, promises, generics..."
-              value={sidebar?.search ?? ""}
-              onChange={(event) => sidebar?.onSearchChange(event.target.value)}
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <SearchRoundedIcon fontSize="small" />
-                  </InputAdornment>
-                ),
-              }}
-            />
-          </PrepPanel>
+              <PrepPanel>
+                <Typography variant="subtitle2" sx={{ mb: 1 }}>
+                  Search
+                </Typography>
+                <TextField
+                  fullWidth
+                  disabled={!sidebar}
+                  placeholder="Closures, promises, generics..."
+                  value={sidebar?.search ?? ""}
+                  onChange={(event) => sidebar?.onSearchChange(event.target.value)}
+                  InputProps={{
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <SearchRoundedIcon fontSize="small" />
+                      </InputAdornment>
+                    ),
+                  }}
+                />
+              </PrepPanel>
 
-          <FilterBlock
-            title="Study mode"
-            options={modeFilters}
-            value={sidebar?.mode ?? "All"}
-            disabled={!sidebar}
-            onChange={(value) => sidebar?.setMode(value as StudyMode | "All")}
-          />
-          <FilterBlock
-            title="Category"
-            options={categoryFilters}
-            value={sidebar?.category ?? "All"}
-            disabled={!sidebar}
-            onChange={(value) => sidebar?.setCategory(value)}
-          />
-          <FilterBlock
-            title="Difficulty"
-            options={difficultyFilters}
-            value={sidebar?.difficulty ?? "All"}
-            disabled={!sidebar}
-            onChange={(value) => sidebar?.setDifficulty(value as DifficultyFilter)}
-          />
+              <FilterBlock
+                title="Study mode"
+                options={modeFilters}
+                value={sidebar?.mode ?? "All"}
+                disabled={!sidebar}
+                onChange={(value) => sidebar?.setMode(value as StudyMode | "All")}
+              />
+              <FilterBlock
+                title="Category"
+                options={categoryFilters}
+                value={sidebar?.category ?? "All"}
+                disabled={!sidebar}
+                onChange={(value) => sidebar?.setCategory(value)}
+              />
+              <FilterBlock
+                title="Difficulty"
+                options={difficultyFilters}
+                value={sidebar?.difficulty ?? "All"}
+                disabled={!sidebar}
+                onChange={(value) => sidebar?.setDifficulty(value as DifficultyFilter)}
+              />
 
-          <PrepPanel>
-            <Typography variant="subtitle2" sx={{ mb: 1.25 }}>
-              Interview lens
-            </Typography>
-            <Stack component="ul" spacing={1.2} sx={{ pl: 2.5, my: 0, color: "text.secondary" }}>
-              <li>Think aloud before you code.</li>
-              <li>State tradeoffs and edge cases early.</li>
-              <li>Prefer small safe iterations.</li>
-              <li>Narrate tests before implementation.</li>
-            </Stack>
-          </PrepPanel>
+              <PrepPanel>
+                <Typography variant="subtitle2" sx={{ mb: 1.25 }}>
+                  Interview lens
+                </Typography>
+                <Stack component="ul" spacing={1.2} sx={{ pl: 2.5, my: 0, color: "text.secondary" }}>
+                  <li>Think aloud before you code.</li>
+                  <li>State tradeoffs and edge cases early.</li>
+                  <li>Prefer small safe iterations.</li>
+                  <li>Narrate tests before implementation.</li>
+                </Stack>
+              </PrepPanel>
+            </>
+          )}
         </Stack>
 
         <Stack spacing={2.25}>

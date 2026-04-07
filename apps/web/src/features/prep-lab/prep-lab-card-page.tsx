@@ -114,6 +114,9 @@ export function PrepLabCardPage({ cardId }: { cardId: string }) {
               >
                 Back to all cards
               </Button>
+              <Button component={Link} href="/en/write" variant="contained" color="primary">
+                Write code
+              </Button>
             </Stack>
 
             <Box>
